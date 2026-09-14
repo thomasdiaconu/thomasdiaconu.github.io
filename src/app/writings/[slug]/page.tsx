@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getUiMessages, resolveLocale } from "@/data";
+import { getUiMessages, resolveLocale, withLocale } from "@/data";
 import { getWritings, writings } from "@/data/writings";
 
 type WritingPageProps = {
@@ -26,13 +27,27 @@ export default async function WritingDetailPage({
   }
 
   return (
-    <article className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 md:p-10">
-      <p className="font-mono text-xs text-white/45">{writing.date}</p>
-      <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-        {writing.title}
-      </h1>
-      <p className="mt-6 text-base leading-8 text-white/75">{writing.excerpt}</p>
-      <p className="mt-6 text-sm leading-7 text-white/55">{ui.writings.addContentHint}</p>
+    <article>
+      <Link
+        href={withLocale("/writings", locale)}
+        className="link text-base text-muted"
+      >
+        ← {ui.nav.writings}
+      </Link>
+      <header className="mt-8">
+        <time dateTime={writing.date} className="font-mono text-[13px] text-faint">
+          {writing.date}
+        </time>
+        <h1 className="mt-2 text-[32px] font-bold leading-tight md:text-4xl">
+          {writing.title}
+        </h1>
+      </header>
+      <div className="mt-8 space-y-5 text-[19px] leading-[1.65] text-fg/90">
+        <p>{writing.excerpt}</p>
+      </div>
+      <p className="mt-10 border-t border-line pt-6 text-[15px] text-faint">
+        {ui.writings.addContentHint}
+      </p>
     </article>
   );
 }

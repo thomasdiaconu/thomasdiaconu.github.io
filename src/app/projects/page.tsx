@@ -14,67 +14,55 @@ export default async function ProjectsPage({ searchParams }: ProjectsPageProps) 
   const content = getContent(locale);
 
   return (
-    <div className="space-y-8 md:space-y-10">
-      <section className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 md:p-10">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/45">
-          {ui.projects.title}
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">
+    <div className="space-y-12">
+      <header>
+        <h1 className="text-[32px] font-bold leading-tight md:text-4xl">
           {content.PROJECTS_TITLE}
         </h1>
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-white/65">
-          {ui.projects.subtitle}
-        </p>
-      </section>
+        <p className="mt-3 text-[17px] leading-7 text-muted">{ui.projects.subtitle}</p>
+      </header>
 
-      <section className="grid gap-4">
-        {content.projects.map((project) => (
-          <article
-            key={project.name}
-            className="rounded-2xl border border-white/10 bg-[#0b111a] p-6"
-          >
-            <h2 className="text-xl font-medium text-white">{project.name}</h2>
-            <p className="mt-3 text-sm leading-7 text-white/70">
-              {stripHtml(project.description)}
-            </p>
+      <ul className="divide-y divide-line border-y border-line">
+        {content.projects.map((project) => {
+          const links = [
+            project.github ? { label: "GitHub", href: project.github } : null,
+            project.demo ? { label: ui.projects.liveDemo, href: project.demo } : null,
+            project.doc
+              ? {
+                  label: content.REPORT,
+                  href:
+                    project.doc === "assets/docs/report.pdf"
+                      ? documents.report
+                      : project.doc,
+                }
+              : null,
+          ].filter((link): link is { label: string; href: string } => link !== null);
 
-            <div className="mt-5 flex flex-wrap gap-2.5">
-              {project.github ? (
-                <a
-                  href={project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 text-sm text-white/85 transition hover:bg-white/[0.1]"
-                >
-                  GitHub
-                </a>
+          return (
+            <li key={project.name} className="py-6">
+              <h2 className="text-xl font-bold">{project.name}</h2>
+              <p className="mt-2 text-[17px] leading-7 text-muted">
+                {stripHtml(project.description)}
+              </p>
+              {links.length > 0 ? (
+                <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-base">
+                  {links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="link"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
               ) : null}
-
-              {project.demo ? (
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 text-sm text-white/85 transition hover:bg-white/[0.1]"
-                >
-                  {ui.projects.liveDemo}
-                </a>
-              ) : null}
-
-              {project.doc ? (
-                <a
-                  href={project.doc === "assets/docs/report.pdf" ? documents.report : project.doc}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="rounded-md border border-white/15 bg-white/[0.04] px-3 py-1.5 text-sm text-white/85 transition hover:bg-white/[0.1]"
-                >
-                  {content.REPORT}
-                </a>
-              ) : null}
-            </div>
-          </article>
-        ))}
-      </section>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

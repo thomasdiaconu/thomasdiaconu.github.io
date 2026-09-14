@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #171717; }
+    .fg { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #ededed; }
+      .fg { fill: #0f0f0f; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14"/>
+  <!-- T -->
+  <path class="fg" d="M8 18h22v7h-7.5v21h-7V25H8z"/>
+  <!-- D -->
+  <path class="fg" fill-rule="evenodd" d="M34 18h9a14 14 0 0 1 0 28h-9zm7 7v14h2a7 7 0 0 0 0-14z"/>
+</svg>
