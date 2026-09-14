@@ -38,11 +38,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           className="h-[72px] w-[72px] rounded-full object-cover"
         />
         <h1 className="mt-6 text-[32px] font-bold leading-tight md:text-4xl">
-          {profile.fullName}
+          {profile.roleByLocale[locale]}
         </h1>
-        <p className="mt-1 text-muted">
-          {profile.roleByLocale[locale]} · {profile.location}
-        </p>
+        <p className="mt-1 text-muted">{profile.location}</p>
 
         <div className="mt-8 space-y-4 text-[19px] leading-[1.6] text-fg/90">
           {introParagraphs.map((paragraph) => (
